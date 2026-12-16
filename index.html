@@ -861,14 +861,43 @@ Kelas XII IPA - S 2, M 8, L 10, XL 4, XXL 2, XXXL 1</textarea>
   </section>
 
   <!-- Footer -->
-  <footer class="pb-24 md:pb-12 border-t border-slate-200 bg-slate-900 py-10 text-slate-300">
+    <!-- Final Closing CTA Section -->
+  <section class="border-t border-slate-200 bg-slate-950 py-14 text-white">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
+        Saatnya Naik Kelas &bull; Promo Desember
+      </span>
+      <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl lg:leading-tight">
+        Workshop Kecil Kerja Keras Pakai Ingatan.<br class="hidden sm:inline" />
+        <span class="text-emerald-400">Workshop Besar Bertumbuh Pakai Sistem.</span>
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        Mulai bangun bisnis sablon Anda jadi lebih tertata hari ini&mdash;dari hitung HPP, stok kain, progres produksi, hingga gaji tim, semuanya rapi dalam satu kendali.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <button id="closingCtaBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg transition hover:bg-emerald-400">
+          <span>Ambil Promo Rp119rb (1 Tahun)</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+        <a href="https://wa.me/62895377173753?text=Halo%20Admin%20Lenthera%20Digital%2C%20saya%20mau%20klaim%20Promo%20Khusus%20Bulan%20Desember%20(10%20Pembeli%20Pertama)%20CO%20PRO%20Rp119rb%20dapat%20akses%201%20Tahun." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-800">
+          <i data-lucide="message-circle" class="h-4 w-4 text-emerald-400"></i>
+          <span>Tanya Admin via WhatsApp</span>
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-slate-400">
+        CO Paket PRO 2 Bulan Rp119rb langsung aktif <strong class="text-slate-200">1 Tahun Penuh (Rp9.900/bulan)</strong> + 4 Bonus &amp; panduan WA sampai bisa.
+      </p>
+    </div>
+  </section>
+
+<footer class="pb-24 md:pb-10 border-t border-slate-800 bg-slate-900 py-8 text-slate-300">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
       <div>
         <span class="text-sm font-extrabold tracking-tight text-white">LENTHERA DIGITAL</span> <span class="ml-1.5 text-xs font-medium text-slate-400">dari Lenthera Industry</span>
         <p class="mt-1 text-xs text-slate-400">1 Sistem All-in-One: Kalkulator HPP, Gaji Karyawan, Link Tracking Order, &amp; Belanja Kain Otomatis.</p>
       </div>
       <button id="footerCtaBtn" type="button" class="rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-900 transition hover:bg-slate-100">
-        Mulai Uji Coba Gratis &rarr;
+        Ambil Promo Rp119rb &rarr;
       </button>
     </div>
   </footer>
@@ -1459,6 +1488,8 @@ Kelas XII IPA - S 2, M 8, L 10, XL 4, XXL 2, XXXL 1</textarea>
       if (mobileStickyCtaBtn) { mobileStickyCtaBtn.addEventListener('click', function () { openModal('PRO'); }); }
       document.getElementById('compareCtaBtn').addEventListener('click', function () { openModal('PRO'); });
       document.getElementById('footerCtaBtn').addEventListener('click', function () { openModal('PRO'); });
+      var closingCtaBtn = document.getElementById('closingCtaBtn');
+      if (closingCtaBtn) { closingCtaBtn.addEventListener('click', function () { openModal('PRO'); }); }
       document.getElementById('selectLiteBtn').addEventListener('click', function () { openModal('LITE'); });
       document.getElementById('selectProBtn').addEventListener('click', function () { openModal('PRO'); });
       closeModalBtn.addEventListener('click', closeModal);
@@ -1502,5 +1533,10 @@ Kelas XII IPA - S 2, M 8, L 10, XL 4, XXL 2, XXXL 1</textarea>
     </div>
   </div>
 
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
