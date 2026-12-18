@@ -240,8 +240,8 @@
                 <p class="text-[11px] text-zinc-500 mt-0.5 leading-relaxed">Pisahkan akun &amp; kategori kas, pantau piutang detail per pelanggan, serta kontrol tagihan mitra jahit dan vendor bordir.</p>
               </div>
               <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-                <p class="font-bold text-zinc-900">8. Gaji Harian/Borongan &amp; Slip Gaji (/slip-gaji)</p>
-                <p class="text-[11px] text-zinc-500 mt-0.5 leading-relaxed">Hitung gaji harian/borongan, bonus, kasbon hingga status bayar, lengkap link Slip Gaji Publik yang bisa dicetak/simpan PDF.</p>
+                <p class="font-bold text-zinc-900">8. Gaji Pilih Pekerjaan &amp; Slip Gaji (/slip-gaji)</p>
+                <p class="text-[11px] text-zinc-500 mt-0.5 leading-relaxed">Bisa pilih langsung jenis pekerjaan yang dikerjakan (potong, sablon, jahit, DTF, finishing/harian), hitung otomatis dengan bonus &amp; kasbon, hingga tampil rapi di Slip Gaji Publik (Cetak/PDF).</p>
               </div>
             </div>
           </div>
@@ -896,9 +896,20 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="block space-y-1 sm:col-span-2">
+                <span class="font-bold text-zinc-700">Jenis Pekerjaan yang Dikerjakan</span>
+                <select id="payJobType" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-300 font-bold text-zinc-900 focus:outline-none focus:border-blue-600">
+                  <option value="sablon2">Sablon Plastisol 1–2 Warna (Borongan · Rp 4.500/pcs)</option>
+                  <option value="sablon4">Sablon Plastisol 3–4 Warna (Borongan · Rp 7.000/pcs)</option>
+                  <option value="dtf">Press DTF / Transfer (Borongan · Rp 3.500/pcs)</option>
+                  <option value="potong">Potong Kain / Cutting (Borongan · Rp 2.500/pcs)</option>
+                  <option value="jahit">Jahit Kaos Standar (Borongan · Rp 6.000/pcs)</option>
+                  <option value="harian">Finishing, Packing / Harian Umum (Harian · Rp 120.000/hari)</option>
+                </select>
+              </label>
               <label class="block space-y-1">
                 <span class="font-bold text-zinc-700">Nama Karyawan</span>
-                <input id="payName" type="text" value="Mas Rudi (Tukang Sablon)" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-300 font-semibold text-zinc-900" />
+                <input id="payName" type="text" value="Mas Rudi (Tim Produksi)" class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-300 font-semibold text-zinc-900" />
               </label>
               <label class="block space-y-1">
                 <span id="payUnitLabel" class="font-bold text-zinc-700">Jumlah Pcs Dikerjakan</span>
@@ -1047,7 +1058,7 @@
                 <li>✓ Catat DP, Invoice PDF A4/A5 &amp; Link Tracking (<code class="text-blue-700">/cek-order</code>)</li>
                 <li>✓ Papan Produksi Kanban 12 Tahap</li>
                 <li>✓ Arus Kas, Piutang &amp; Tagihan Mitra Jahit / Vendor Bordir</li>
-                <li>✓ Gaji Harian/Borongan, Kasbon &amp; Slip Gaji (<code class="text-blue-700">/slip-gaji</code>)</li>
+                <li>✓ Gaji Harian/Borongan (bisa pilih jenis pekerjaan), Bonus, Kasbon &amp; Slip Gaji (<code class="text-blue-700">/slip-gaji</code>)</li>
                 <li class="font-bold text-emerald-700">★ Bonus Form Open PO Multi-Toko (Rekap S–5XL)</li>
                 <li class="font-bold text-amber-800">★ Bonus 55+ SOP Garmen, 15 Jobdesc &amp; E-Book 84 Hal</li>
                 <li class="font-bold text-blue-700">✓ Update fitur setiap saat selama masa aktif</li>
@@ -1076,7 +1087,7 @@
                 </p>
               </div>
               <ul class="space-y-2 text-xs sm:text-sm text-zinc-200 border-t border-white/10 pt-4">
-                <li>✓ <strong class="text-white">Semua fitur Paket Pro</strong> (Dashboard, HPP +5% Buffer, Kanban 12 Tahap, Invoice A4/A5, Tracking, Keuangan &amp; Gaji)</li>
+                <li>✓ <strong class="text-white">Semua fitur Paket Pro</strong> (Dashboard, HPP +5% Buffer, Kanban 12 Tahap, Invoice A4/A5, Tracking, Keuangan &amp; Gaji Pilih Pekerjaan)</li>
                 <li>✓ <strong class="text-emerald-300">Bonus Form Open PO Multi-Toko</strong> (bisa dipinjamkan ke pelanggan PO)</li>
                 <li>✓ <strong class="text-amber-200">Bonus 55+ SOP Garmen, 15 Jobdesc &amp; 4 Kontrak Kerja</strong></li>
                 <li>✓ <strong class="text-amber-200">Bonus E-Book 84 Halaman</strong> "Tips Order Mengalir Deras"</li>
@@ -1586,22 +1597,36 @@
       });
     });
 
-    // Panel 4: Gaji Harian/Borongan + Kasbon & /slip-gaji
+    // Panel 4: Gaji Pilih Jenis Pekerjaan + Kasbon & /slip-gaji
+    const PAY_JOBS = {
+      sablon2: { label: 'Sablon Plastisol 1–2 Warna', mode: 'borongan', rate: 4500, unit: 'pcs' },
+      sablon4: { label: 'Sablon Plastisol 3–4 Warna', mode: 'borongan', rate: 7000, unit: 'pcs' },
+      dtf:     { label: 'Press DTF / Transfer', mode: 'borongan', rate: 3500, unit: 'pcs' },
+      potong:  { label: 'Potong Kain / Cutting', mode: 'borongan', rate: 2500, unit: 'pcs' },
+      jahit:   { label: 'Jahit Kaos Standar', mode: 'borongan', rate: 6000, unit: 'pcs' },
+      harian:  { label: 'Finishing / Packing Harian', mode: 'harian', rate: 120000, unit: 'hari' }
+    };
+
     function renderSimPayroll() {
+      const jobKey = document.getElementById('payJobType').value;
+      const job = PAY_JOBS[jobKey] || PAY_JOBS.sablon2;
+      simState.payMode = job.mode;
       const name = document.getElementById('payName').value.trim() || 'Karyawan Workshop';
       const units = Math.max(0, Number(document.getElementById('payUnits').value) || 0);
       const bonus = Math.max(0, Number(document.getElementById('payBonus').value) || 0);
       const kasbon = Math.max(0, Number(document.getElementById('payKasbon').value) || 0);
-      const rate = simState.payMode === 'borongan' ? 4500 : 120000;
-      const base = units * rate;
+      const base = units * job.rate;
       const net = Math.max(0, base + bonus - kasbon);
 
-      document.getElementById('payUnitLabel').textContent = simState.payMode === 'borongan' ? 'Jumlah Pcs Dikerjakan (Rp 4.500/pcs)' : 'Jumlah Hari Kerja (Rp 120rb/hari)';
+      document.querySelectorAll('.pay-mode-btn').forEach(b => {
+        b.className = b.dataset.payMode === job.mode
+          ? 'pay-mode-btn px-2.5 py-1 rounded-md bg-zinc-900 text-white'
+          : 'pay-mode-btn px-2.5 py-1 rounded-md text-zinc-600';
+      });
+      document.getElementById('payUnitLabel').textContent = `Jumlah ${job.unit === 'pcs' ? 'Pcs' : 'Hari'} (${fmtRpSim(job.rate)}/${job.unit})`;
       document.getElementById('slipEmpName').textContent = name;
-      document.getElementById('slipModePill').textContent = simState.payMode === 'borongan' ? 'Borongan' : 'Harian';
-      document.getElementById('slipBaseDesc').textContent = simState.payMode === 'borongan'
-        ? `Upah Borongan (${units} pcs × Rp 4.500)`
-        : `Upah Harian (${units} hari × Rp 120.000)`;
+      document.getElementById('slipModePill').textContent = job.mode === 'borongan' ? 'Borongan' : 'Harian';
+      document.getElementById('slipBaseDesc').textContent = `${job.label} (${units} ${job.unit} × ${fmtRpSim(job.rate)})`;
       document.getElementById('slipBaseVal').textContent = fmtRpSim(base);
       document.getElementById('slipBonusVal').textContent = '+ ' + fmtRpSim(bonus);
       document.getElementById('slipKasbonVal').textContent = '- ' + fmtRpSim(kasbon);
@@ -1620,15 +1645,16 @@
     ['payName', 'payUnits', 'payBonus', 'payKasbon'].forEach(id => {
       document.getElementById(id).addEventListener('input', renderSimPayroll);
     });
+    document.getElementById('payJobType').addEventListener('change', (e) => {
+      const job = PAY_JOBS[e.target.value];
+      document.getElementById('payUnits').value = job.mode === 'borongan' ? 180 : 6;
+      renderSimPayroll();
+    });
     document.querySelectorAll('.pay-mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        simState.payMode = btn.dataset.payMode;
-        document.getElementById('payUnits').value = simState.payMode === 'borongan' ? 180 : 6;
-        document.querySelectorAll('.pay-mode-btn').forEach(b => {
-          b.className = b.dataset.payMode === simState.payMode
-            ? 'pay-mode-btn px-2.5 py-1 rounded-md bg-zinc-900 text-white'
-            : 'pay-mode-btn px-2.5 py-1 rounded-md text-zinc-600';
-        });
+        const mode = btn.dataset.payMode;
+        document.getElementById('payJobType').value = mode === 'borongan' ? 'sablon2' : 'harian';
+        document.getElementById('payUnits').value = mode === 'borongan' ? 180 : 6;
         renderSimPayroll();
       });
     });
